@@ -1,0 +1,36 @@
+# Builds only the kernel of the Motorola Edge 70 Fusion (marvel).
+name: Build Marvel Kernel
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: marvel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    uses: ./.github/workflows/prepare.yml
+    with:
+      config_file: .github/config/android14-6.1.json
+      ack_release_month: "2025-12"
+      variant: BakaSU
+      # build.yml always includes NoMount in the kernel.
+      feature_set: SUSFS+BBG+NET+DS+USBA+NTSync+Ptrace+Unicode+Misc+BPF
+      root_flavor: bakasu
+      # BakaSU v1.0.0
+      root_commit: 5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac
+      # The SUSFS commit that BakaSU v1.0.0 uses
+      susfs_commit: a660a45bb3c41394d62a91b505e003f0ee6c59f5
+      # NoMount v2.4.1
+      nomount_commit: 76dd549067e6b17eab588fd16cb88984cbe1f517
+      kernel_patches_commit: 7960104be8495dcd0a06a0a6c05cddfebc922827
+      anykernel3_commit: e1e9dce98430c5c6f231f7094a8c7f4ecaf50948
+      droidspaces_commit: c071f8ade1d64ac6815235c6a688ec2e2f76f30d
+      # The same date as the Wild r23 kernel
+      source_date_epoch: "1764908400"
+      build_timestamp: "Fri Dec  5 04:20:00 UTC 2025"
