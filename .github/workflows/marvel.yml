@@ -18,14 +18,14 @@ jobs:
     with:
       config_file: .github/config/android14-6.1.json
       ack_release_month: "2025-12"
-      variant: BakaSU
+      variant: KernelSU-Next
       # build.yml always includes NoMount in the kernel.
       feature_set: SUSFS+BBG+NET+DS+USBA+NTSync+Ptrace+Unicode+Misc+BPF
-      root_flavor: bakasu
-      # BakaSU v1.0.0
-      root_commit: 5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac
-      # The SUSFS commit that BakaSU v1.0.0 uses
-      susfs_commit: a660a45bb3c41394d62a91b505e003f0ee6c59f5
+      root_flavor: next
+      # The dev-susfs branch of pershoot. Its base is KernelSU-Next 88b6b430 (33789, UAPI 7).
+      # The v3.4.2 app has UAPI 5. Use the app of the commit 88b6b430.
+      root_commit: 4ac6918b1d2c06312cc7910e6625ac9acf64c96f
+      # For KernelSU-Next, the susfs action always uses the latest SUSFS commit.
       # NoMount v2.4.1
       nomount_commit: 76dd549067e6b17eab588fd16cb88984cbe1f517
       kernel_patches_commit: 7960104be8495dcd0a06a0a6c05cddfebc922827
