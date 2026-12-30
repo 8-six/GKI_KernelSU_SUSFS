@@ -246,17 +246,13 @@ jobs:
 
           # Audited pins. Used only when commit_mode=verified.
           # Refreshed 2026-12-28 to each upstream branch tip.
-          # NoMount is deliberately NOT pinned: it is a module-side component
-          # with no kernel contract, so it always tracks the dev tip even in
-          # verified mode (see the nomount_commit emit below).
+          # NoMount: the v2.4.1 tag. It is built into the kernel in this fork.
+          PIN_NOMOUNT="76dd549067e6b17eab588fd16cb88984cbe1f517"
           # KernelSU: official main tip (a3958a6a, 2026-12-28, "kernel: Preserve
           # original SELinux callbacks across hook rollback (#4141)").
           PIN_KERNELSU="a3958a6a5f0349feda5ee86e65cc95ad62e55f20"
-          # BakaSU: official main tip (177b0144, 2026-12-27, "manager: fix WebUI
-          # dark mode on Android < 10 (#737)"). The current SUSFS 50_add patches
-          # no longer reference fake_state, so the old 5-family link warning is
-          # gone.
-          PIN_BAKASU="177b01445693d697d8d0bfb03b9a07debbdd9053"
+          # BakaSU: the v1.0.0 tag, to match the APK of the official release.
+          PIN_BAKASU="5a0e8dd6cbfe62690d8060a3c3e98d35fe686eac"
           # SukiSU-Ultra: builtin tip (4bec532d, 2026-11-15, "bump Version
           # Number"). The repo's default branch (main) is used only for
           # SUSFS-off builds, which resolve it at run time rather than from this
@@ -285,7 +281,7 @@ jobs:
             [susfs_commit_android13_5_10]="ff673efb2a5b76ac6ee936d0f426ff94d85580a8"
             [susfs_commit_android13_5_15]="dda7ee78c6855d6ebb21bea169ec067ff5286885"
             [susfs_commit_android14_5_15]="337dc484ecbb971aa897282b559c5fd76cd9f945"
-            [susfs_commit_android14_6_1]="8e40074a7961d44c71500c46957352da448a2030"
+            [susfs_commit_android14_6_1]="a660a45bb3c41394d62a91b505e003f0ee6c59f5" # Used by BakaSU v1.0.0
             [susfs_commit_android15_6_6]="94986ea8c162e4ca55ca4be5f4853446cf66e257"
             [susfs_commit_android16_6_12]="14492f40993cdca3264685c8358dadfbe920626a"
           )
@@ -310,8 +306,7 @@ jobs:
           }
 
           # NoMount (pinned in verified mode, else dev tip)
-          # NoMount always tracks the dev tip - never pinned, in either mode.
-          emit nomount_commit "$(resolve_sha https://github.com/maxsteeel/nomount.git refs/heads/dev)"
+          emit nomount_commit "$(pick "$PIN_NOMOUNT" https://github.com/maxsteeel/nomount.git refs/heads/dev)"
 
           # USB-Arsenal has no pin: the build clones its default branch, so the
           # tip resolved here is what the notes report. Only used for the notes,

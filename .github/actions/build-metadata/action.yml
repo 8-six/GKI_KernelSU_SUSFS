@@ -265,7 +265,7 @@ runs:
           ' "$metadata_file" > /dev/null || { echo "ERROR: build metadata validation failed (see $metadata_file)" >&2; exit 1; }
         else
           jq -e '
-            (.nomount_commit == "N/A") and
+            (.nomount_commit | test("^[0-9a-f]{40}$")) and
             (.nomount_metamodule.commit == "N/A") and
             (.nomount_metamodule.artifact_url == "N/A") and
             (.nomount_metamodule.sha256 == "N/A")
